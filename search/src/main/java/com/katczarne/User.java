@@ -1,13 +1,22 @@
 package com.katczarne;
+import java.util.Arrays;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
+/**
+ * Individual User, created when mapping from a JSON file in {@link Page#Page(String, String, java.util.List) Page}
+ * @author Katczarne
+ * @see {@link Users#Users(com.fasterxml.jackson.databind.ObjectMapper) Users}
+ * @see {@link Page#Page(String, String, java.util.List) Page}
+ */
 public class User {
   
     /**
      * All of these are given the final property because this isnt running on a server.
      * Every time this program is run its just going to re-init all of these values, and none of this is stored
      * There is no reason to need to change ts
+     * 
+     * The jackson notation just tells objectMapper what everything is supposed to map to :)
      */
 
     @JsonProperty("previousUsernames")
@@ -23,6 +32,11 @@ public class User {
 
     /**
      * Its a constructor, you know what constructors do
+     * @param previousUsernames
+     * @param id
+     * @param name
+     * @param displayName
+     * @param verified
      */
     @JsonCreator 
     public User(@JsonProperty("previousUsernames") String[] previousUsernames,
@@ -62,6 +76,14 @@ public class User {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public String toString() {
+        return ("id " + id + "\n" + 
+                "display name " + displayname +"\n" + 
+                "name " + name + "\n" +
+                "previous " + Arrays.toString(previousUsernames) + "\n");
     }
 
 }

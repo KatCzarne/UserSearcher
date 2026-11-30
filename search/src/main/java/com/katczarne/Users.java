@@ -1,62 +1,49 @@
 package com.katczarne;
 
-import java.net.CookieStore;
-import java.net.HttpCookie;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
 import java.util.LinkedList;
 
-
+/**
+ *  Manager for whole class of users, loaded in from {@link Pages#initAllPages()}
+ * @author Katczarne
+ * @see {@link Page#Page(String, String, java.util.List) Page}
+ * 
+*/
 public class Users {
-    private LinkedList<User> users = new LinkedList<>();
+    private LinkedList<User> users;
 
-    private String uri = "https://users.roblox.com/v1/users/search";
-    private String constructedUri = "";
-    private String keyword = "?keyword=";
-    private String pageCursor = "cursor=";
-    private String limit = "limit=50";
+    public Users(){
+        this.users = new LinkedList<>();
+    }
 
-    private HttpClient con;
-    //please for the love of god do not fucking save this with this field having anything in it
-    private String cookie = "";
-    private CookieStore cookies;
+    public void addUser(User user){users.add(user);}
+    public LinkedList<User> getUsers(){return this.users;}
 
-    public Users(String key){
-        this.keyword = keyword +=key;
-        constructedUri=uri+keyword+"&"+limit;
-        try{
-        con = HttpClient.newHttpClient();
-        cookies.add(URI.create(uri), new HttpCookie(".ROBLOSECURITY", cookie));
+    
+    public boolean compare(Object obj, Object obj2){
+        if(obj instanceof User && obj2 instanceof User){
+            return ((User)obj).equals((User)obj2);
         }
-        //i know i should catch each individual arg but im LAZY
-        catch(Exception e){
-            System.out.println(e);
+        return false;
+    }
+
+    public LinkedList<User> compAllUsersDisplays(String s){
+        LinkedList<User> l = new LinkedList<>();
+        for(User u : users){
+            if(s.equals(u.getDisplayName())){l.add(u);}
         }
+        return l;
     }
-
-    public void constructURI(){
-        constructedUri=uri+keyword+"&"+pageCursor+"&"+limit;
-    }
-
-    public void request(){
-        HttpRequest req = HttpRequest.newBuilder()
-                          .uri(URI.create(constructedUri))
-                          .GET()
-                          .build();
-        try{
-            System.out.println("reqstring: "+ constructedUri + "\n");
-            HttpResponse resp = con.send(req, HttpResponse.BodyHandlers.ofString());
-            System.out.println(resp.statusCode());
-            System.out.println(resp.body());
+    public LinkedList<User> compAllNames(String s){
+        LinkedList<User> l = new LinkedList<>();
+        for(User u : users){
+            if(s.equals(u.getName())){l.add(u);}
         }
-        catch(Exception e)
-        {System.out.println(e);}
+        return l;
     }
 
-    public void updateCursor(String str){
-        pageCursor = "cursor=" + str;
+    @Override 
+    public String toString(){
+        return users.toString();
     }
-
+   
 }
