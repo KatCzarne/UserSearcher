@@ -1,6 +1,7 @@
 package com.katczarne;
 
-import java.net.CookieHandler;
+import java.net.CookieStore;
+import java.net.HttpCookie;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -18,14 +19,16 @@ public class Users {
     private String limit = "limit=50";
 
     private HttpClient con;
-    private CookieHandler cookies;
+    //please for the love of god do not fucking save this with this field having anything in it
+    private String cookie = "";
+    private CookieStore cookies;
 
-    public Users(String keyword){
-        this.keyword+=keyword;
+    public Users(String key){
+        this.keyword = keyword +=key;
         constructedUri=uri+keyword+"&"+limit;
         try{
         con = HttpClient.newHttpClient();
-        cookies = CookieHandler.getDefault();
+        cookies.add(URI.create(uri), new HttpCookie(".ROBLOSECURITY", cookie));
         }
         //i know i should catch each individual arg but im LAZY
         catch(Exception e){
@@ -43,8 +46,10 @@ public class Users {
                           .GET()
                           .build();
         try{
-        HttpResponse resp = con.send(req, HttpResponse.BodyHandlers.discarding());
-        System.out.println(resp.body());
+            System.out.println("reqstring: "+ constructedUri + "\n");
+            HttpResponse resp = con.send(req, HttpResponse.BodyHandlers.ofString());
+            System.out.println(resp.statusCode());
+            System.out.println(resp.body());
         }
         catch(Exception e)
         {System.out.println(e);}
