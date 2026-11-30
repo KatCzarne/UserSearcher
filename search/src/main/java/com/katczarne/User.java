@@ -1,7 +1,6 @@
-package com;
+package com.katczarne;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.*;
 
 public class User {
   

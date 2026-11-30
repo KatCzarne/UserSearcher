@@ -1,13 +1,10 @@
 package com.katczarne;
 
-/**
- * Hello world!
- *
- */
 public class App 
 {
     public static void main( String[] args )
     {
-        System.out.println( "Hello World!" );
+        Users u = new Users("jarj");
+        u.request();
     }
 }

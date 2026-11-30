@@ -1,4 +1,4 @@
-package com;
+package com.katczarne;
 
 public class Searcher {
     
